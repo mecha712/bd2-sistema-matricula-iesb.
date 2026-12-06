@@ -1,6 +1,6 @@
 # Nome:Gabriel Marques Saraiva
 # Matricula: 2312130209
-# Subir:    docker compose up -d
+# Subir:    docker compose up -d --wait
 # Parar:    docker compose down      (os dados ficam guardados no volume)
 # Zerar:    docker compose down -v   (APAGA o banco; na próxima subida os
 #                                     scripts 01 a 09 rodam de novo)
@@ -53,9 +53,11 @@ services:
       - "5051:80"
     volumes:
       - ./docker/pgadmin_servers.json:/pgadmin4/servers.json:ro
+      - bd2_pgadmin:/var/lib/pgadmin           # login, senha salva e servidores do pgAdmin
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   bd2_pgdata:
+  bd2_pgadmin:
