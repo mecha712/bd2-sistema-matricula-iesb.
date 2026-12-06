@@ -53,7 +53,6 @@ services:
       - "5051:80"
     volumes:
       - ./docker/pgadmin_servers.json:/pgadmin4/servers.json:ro
-      - ./sql:/var/lib/pgadmin/storage/aluno_iesb.br/sql:ro   # scripts visíveis no "Open File" do Query Tool
     depends_on:
       db:
         condition: service_healthy

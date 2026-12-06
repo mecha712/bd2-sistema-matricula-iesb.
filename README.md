@@ -1,6 +1,5 @@
 # Sistema de Matrícula Acadêmica — Banco de Dados II
 
-Projeto acadêmico da disciplina Banco de Dados II (CCO072) · IESB · 2026/2
 Autor: Gabriel Marques Saraiva
 
 Banco de dados PostgreSQL para um sistema de matrícula: campi, cursos, currículos,
@@ -98,9 +97,11 @@ O servidor já vem cadastrado pelo arquivo `docker/pgadmin_servers.json`
 
 ### 4. Executar os scripts e as consultas
 
-- **Abrir um script:** no Query Tool, ícone de pasta (*Open File*, `Ctrl+O`) →
-  pasta **sql** → escolha o arquivo. A pasta `sql/` do projeto aparece ali
-  porque está montada no pgAdmin pelo `docker-compose.yml`.
+- **Abrir um script:** o jeito mais rápido é abrir o arquivo da pasta `sql/` no
+  VS Code (ou no Bloco de Notas), `Ctrl+A`, `Ctrl+C` e colar no Query Tool.
+  Pelo próprio pgAdmin: ícone de pasta (*Open File*, `Ctrl+O`) → botão
+  **Upload** → arraste o `.sql` da pasta `sql/` do projeto → depois selecione
+  o arquivo enviado e clique em *Select*.
 - **Executar tudo:** `F5` (ou o botão ▶).
 - **Executar só um trecho:** selecione as linhas com o mouse e aperte `F5`;
   só a seleção roda. É assim que se roda uma consulta de cada vez do
