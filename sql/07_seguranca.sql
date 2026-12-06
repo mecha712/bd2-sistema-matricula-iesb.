@@ -2,6 +2,7 @@
 
 SET search_path TO academico, public;
 
+
 DO $$
 DECLARE
     r RECORD;

@@ -8,6 +8,7 @@ FROM periodo_letivo
 ORDER BY ano DESC, semestre DESC
 LIMIT 1;
 
+
 CREATE OR REPLACE VIEW vw_oferta AS
 SELECT t.id          AS turma_id,
        t.sigla       AS turma,

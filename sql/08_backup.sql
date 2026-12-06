@@ -1,5 +1,6 @@
 -- BACKUP E RESTAURAÇÃO
 
+
 SET search_path TO academico, public;
 
 

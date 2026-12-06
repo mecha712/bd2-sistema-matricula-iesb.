@@ -3,7 +3,7 @@ CREATE SCHEMA academico;
 SET search_path TO academico, public;
 
 
--- 1.- tipo + regra
+-- 1. tipo + regra
 
 CREATE TYPE turno_t AS ENUM ('MATUTINO', 'VESPERTINO', 'NOTURNO');
 CREATE TYPE tipo_sala_t AS ENUM ('TEORICA', 'LABORATORIO', 'AUDITORIO');

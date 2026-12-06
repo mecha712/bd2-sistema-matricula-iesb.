@@ -1,6 +1,7 @@
 -- AUDITORIA DE MATRÍCULAS
 
 
+
 SET search_path TO academico, public;
 
 -- recria a tabela do zero (o script pode rodar de novo)

@@ -103,7 +103,9 @@ FROM ( VALUES
     ('ADS','POO201','OBRIGATORIA',2), ('ADS','WEB201','OBRIGATORIA',2),
     ('ADS','CCO061','OBRIGATORIA',3), ('ADS','RED201','OBRIGATORIA',3),
     ('ADS','ESW301','OBRIGATORIA',3), ('ADS','CCO072','OBRIGATORIA',4)
+
 ) AS v(curso, disc, tipo, periodo)
+
 
 JOIN curso c ON c.sigla = v.curso
 JOIN curriculo cr ON cr.curso_id = c.id AND cr.ativo

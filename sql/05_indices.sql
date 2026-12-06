@@ -12,6 +12,7 @@ SELECT count(*) FROM matricula
 WHERE turma_id = (SELECT max(id) FROM turma) AND status = 'MATRICULADO';
 ROLLBACK;
 
+
 BEGIN;
 DROP INDEX IF EXISTS ix_matricula_turma_ativa;
 EXPLAIN (ANALYZE, BUFFERS)

@@ -3,12 +3,11 @@
 SET search_path TO academico, public;
 
 
--- ---------------------------------------------------------------------
--- C1 · ORDER BY + LIMIT
+
 -- Pergunta: quais são as 5 disciplinas com maior carga horária?
 -- Sem ORDER BY, "as 5 primeiras" não significa nada: o banco devolve as
 -- linhas em qualquer ordem.
--- ---------------------------------------------------------------------
+
 SELECT sigla, nome, ch_teorica, ch_pratica, ch_total   -- colunas mostradas
 FROM disciplina                                        -- de onde vêm
 ORDER BY ch_total DESC, sigla      -- DESC = maior primeiro; empate desfeito

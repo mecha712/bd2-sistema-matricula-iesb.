@@ -10,6 +10,7 @@ DECLARE
     v_ocupadas INT;
 BEGIN
     SELECT vagas INTO v_vagas FROM turma WHERE id = p_turma_id;
+    
 
     SELECT count(*) INTO v_ocupadas
     FROM matricula
