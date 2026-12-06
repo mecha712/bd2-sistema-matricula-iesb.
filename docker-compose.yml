@@ -1,0 +1,62 @@
+# Nome:Gabriel Marques Saraiva
+# Matricula: 2312130209
+# Subir:    docker compose up -d
+# Parar:    docker compose down      (os dados ficam guardados no volume)
+# Zerar:    docker compose down -v   (APAGA o banco; na próxima subida os
+#                                     scripts 01 a 09 rodam de novo)
+#
+# Banco:    localhost / porta 5434 / banco bd2 / usuário postgres / senha iesb2026
+# pgAdmin:  http://localhost:5051  (login aluno@iesb.br / senha iesb2026)
+#           o servidor "BD2 Projeto" já aparece cadastrado; senha: iesb2026
+#
+# Na PRIMEIRA subida (volume vazio), o PostgreSQL executa sozinho, em ordem
+# alfabética, todos os .sql da pasta sql/ (01_ddl.sql ... 09_auditoria.sql).
+# Se algum script der erro, a inicialização para: veja com
+#   docker compose logs db
+# Depois de corrigir o script, rode  docker compose down -v  e suba de novo.
+#
+# Portas diferentes das da BD I (5433 e 5050) para os dois poderem rodar juntos.
+
+services:
+
+  db:
+    image: postgres:17
+    container_name: bd2_projeto_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: iesb2026
+      POSTGRES_DB: bd2
+      POSTGRES_INITDB_ARGS: "--locale=C.UTF-8 --encoding=UTF8"
+      TZ: America/Sao_Paulo
+      PGTZ: America/Sao_Paulo
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d:ro   # scripts executados na 1ª subida
+      - ./backup:/backup                       # pasta para os arquivos do 08 (pg_dump)
+      - bd2_pgdata:/var/lib/postgresql/data    # onde os dados ficam guardados
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bd2"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: bd2_projeto_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: aluno@iesb.br
+      PGADMIN_DEFAULT_PASSWORD: iesb2026
+    ports:
+      - "5051:80"
+    volumes:
+      - ./docker/pgadmin_servers.json:/pgadmin4/servers.json:ro
+      - ./sql:/var/lib/pgadmin/storage/aluno_iesb.br/sql:ro   # scripts visíveis no "Open File" do Query Tool
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  bd2_pgdata:

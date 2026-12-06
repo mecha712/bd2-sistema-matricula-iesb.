@@ -1,3 +1,4 @@
 *.backup
 *.dump
 .env
+backup/
