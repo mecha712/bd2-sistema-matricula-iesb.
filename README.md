@@ -46,6 +46,47 @@ Draw.io Integration do VS Code) para editar.
 
 ---
 
+## Resumo rápido
+
+Para quem já leu o passo a passo e só quer os comandos. Tudo no cmd, **dentro da pasta do projeto**, com o Docker Desktop aberto.
+
+**1. Subir e conferir**
+
+```
+cd /d "C:\caminho\da\pasta\bd2-sistema-matricula-iesb"
+docker compose up -d --wait
+docker compose ps
+docker exec bd2_projeto_db psql -U postgres -d bd2 -c "SELECT * FROM academico.fn_inventario();"
+```
+
+**2. Abrir o pgAdmin no navegador:** http://localhost:5051
+
+| Campo | Valor |
+|---|---|
+| E-mail | `aluno@iesb.br` |
+| Senha | `iesb2026` |
+
+Expanda **Servers → BD2 Projeto** (senha `iesb2026`, ligue *Save Password*) → **Databases → bd2 → Schemas → academico → Tables**. Se o servidor não aparecer, cadastre à mão (botão direito em **Servers → Register → Server...**):
+
+| Campo | Valor |
+|---|---|
+| Name (aba General) | `BD2 Projeto` |
+| Host name/address | `db` |
+| Port | `5432` |
+| Maintenance database | `bd2` |
+| Username | `postgres` |
+| Password | `iesb2026` |
+
+No Query Tool, comece sempre com `SET search_path TO academico, public;`.
+
+**3. Desligar**
+
+```
+docker compose down
+```
+
+---
+
 ## Antes de começar
 
 1. **Abra o Docker Desktop** e espere aparecer *Engine running* no rodapé (a baleia fica parada). Sem ele aberto, nenhum comando `docker` funciona.
