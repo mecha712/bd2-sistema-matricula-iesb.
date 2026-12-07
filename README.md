@@ -53,7 +53,7 @@ Para quem já leu o passo a passo e só quer os comandos. Tudo no cmd, **dentro 
 **1. Subir e conferir**
 
 ```
-cd /d "C:\caminho\da\pasta\bd2-sistema-matricula-iesb"
+cd "C:\caminho\da\pasta\bd2-sistema-matricula-iesb"
 docker compose up -d --wait
 docker compose ps
 docker exec bd2_projeto_db psql -U postgres -d bd2 -c "SELECT * FROM academico.fn_inventario();"
